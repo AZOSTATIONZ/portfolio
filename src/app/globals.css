@@ -1,0 +1,371 @@
+@import "tailwindcss";
+@import "@fontsource/poppins/400.css";
+@import "@fontsource/poppins/500.css";
+@import "@fontsource/poppins/600.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+
+/* ==========================================================================
+   DESIGN SYSTEM — based on the free "free-to-engineer" portfolio template
+   (lowinertia/free-to-engineer-portfolio-template, CC0 / public domain).
+
+   Clean white page, Poppins type, soft card shadows, rounded corners, pill
+   chips and a single blue accent. The template's basic theme is:
+     text #1a1c20 · border #ddd · link #4a76ee · highlight #0c0cf2
+     background #fff · light background #f3f5fb
+   Two deliberate changes for accessibility: the template's link blue is only
+   4.1:1 on white, so TEXT uses a slightly deeper blue (--color-link, 6.4:1)
+   while borders, fills and graphics keep the template blue (--color-accent).
+   To re-theme, change the values in the @theme block below.
+   ========================================================================== */
+@theme {
+  /* Surfaces */
+  --color-paper: #ffffff;
+  --color-paper-2: #f3f5fb; /* template "light background" */
+  --color-paper-3: #e4e9f6;
+
+  /* Text */
+  --color-ink: #1a1c20;
+  --color-ink-2: #3b3f47;
+  --color-ink-3: #5a5f6b;
+
+  /* Accent */
+  --color-link: #2f56c9; /* accent used for TEXT and solid buttons (AA on white and on paper-2) */
+  --color-accent: #4a76ee; /* template link blue: borders, fills, graphics */
+  --color-highlight: #0c0cf2; /* template highlight: hover */
+
+  --color-line: rgba(26, 28, 32, 0.14);
+  --color-line-soft: rgba(26, 28, 32, 0.07);
+
+  --font-display: "Poppins", system-ui, sans-serif;
+  --font-sans: "Poppins", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+  /* The template's card shadow */
+  --shadow-card: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-card-hover: 0 12px 24px -6px rgba(26, 28, 32, 0.18), 0 4px 8px -2px rgba(26, 28, 32, 0.08);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --breakpoint-3xl: 1600px;
+}
+
+/* Everything below is in a cascade layer, so Tailwind utilities (hidden, lg:hidden, max-w-*,
+   text-*, …) always win over these rules. Unlayered CSS would silently override them. */
+@layer base {
+  /* ---------- Base ---------- */
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.7;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: #c9d7fb;
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-link);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  img,
+  svg {
+    display: block;
+    max-width: 100%;
+  }
+}
+
+@layer components {
+  /* ---------- Type ---------- */
+  .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.015em;
+  }
+
+  /* Hero name */
+  .display-xl {
+    font-weight: 600;
+    font-size: clamp(2.5rem, 6.4vw, 3.9rem);
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+  }
+
+  .h-section {
+    font-weight: 600;
+    font-size: clamp(1.75rem, 3.4vw, 2.25rem);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  .h-card {
+    font-weight: 600;
+    font-size: clamp(1.15rem, 1.7vw, 1.4rem);
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  /* Small supporting text: dates, stage numbers, table headers. */
+  .label {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    line-height: 1.4;
+  }
+
+  .lede {
+    font-size: clamp(1rem, 1.5vw, 1.15rem);
+    line-height: 1.7;
+    color: var(--color-ink-2);
+    text-wrap: pretty;
+  }
+
+  .prose-body p {
+    max-width: 68ch;
+    text-wrap: pretty;
+  }
+  .prose-body p + p {
+    margin-top: 1.1em;
+  }
+
+  /* ---------- Surfaces ---------- */
+  .card {
+    background: var(--color-paper);
+    border: 1px solid var(--color-line-soft);
+    border-radius: 12px;
+    box-shadow: var(--shadow-card);
+  }
+  .card-flat {
+    background: var(--color-paper);
+    border: 1px solid var(--color-line);
+    border-radius: 12px;
+  }
+  .band {
+    background: var(--color-paper-2);
+  }
+
+  /* ---------- Controls ---------- */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.5rem 1.15rem;
+    border: 2px solid var(--color-accent);
+    border-radius: 10px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--color-link);
+    cursor: pointer;
+    transition:
+      background-color 0.15s var(--ease-out),
+      color 0.15s var(--ease-out),
+      border-color 0.15s var(--ease-out);
+  }
+  .btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  .btn-solid {
+    background: var(--color-link);
+    border-color: var(--color-link);
+    color: #fff;
+  }
+  .btn-solid:hover {
+    background: var(--color-highlight);
+    border-color: var(--color-highlight);
+    color: #fff;
+  }
+  .btn-ghost {
+    background: transparent;
+    color: var(--color-link);
+  }
+  .btn-ghost:hover {
+    background: var(--color-paper-2);
+    color: var(--color-ink);
+    border-color: var(--color-link);
+  }
+  .btn svg {
+    transition: transform 0.2s var(--ease-out);
+  }
+  .btn:hover svg.arrow {
+    transform: translateX(3px);
+  }
+
+  /* Pill chip: the template's skill / tag style. */
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.1rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    color: var(--color-link);
+    background: var(--color-paper-2);
+    /* Short tags stay on one line; a long one wraps instead of pushing the page wider. */
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+  a.chip {
+    transition:
+      background-color 0.15s,
+      color 0.15s;
+  }
+  a.chip:hover {
+    background: var(--color-link);
+    color: #fff;
+  }
+  /* Chips sitting on a tinted background need a lighter fill to stay visible. */
+  .band .chip,
+  .bg-paper-2 .chip {
+    background: var(--color-paper);
+  }
+
+  .link-u {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    transition: color 0.2s;
+  }
+  .link-u:hover {
+    color: var(--color-highlight);
+    text-decoration-thickness: 2px;
+  }
+
+  /* ---------- Motion ---------- */
+  @keyframes draw {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes page-in {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes blink-pad {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.35;
+    }
+  }
+  @keyframes shimmer {
+    to {
+      background-position: -200% 0;
+    }
+  }
+
+  .trace {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: draw 2.1s var(--ease-out) forwards;
+    animation-delay: var(--d, 0s);
+  }
+  .pad-blink {
+    animation: blink-pad 2.6s ease-in-out infinite;
+    animation-delay: var(--d, 0s);
+  }
+
+  .page-enter {
+    animation: page-in 0.38s var(--ease-out) both;
+  }
+
+  /* Reveal-on-scroll is only armed once JS has run, so content is never hidden without it. */
+  .js .reveal {
+    opacity: 0;
+    transform: translateY(14px);
+    transition:
+      opacity 0.7s var(--ease-out),
+      transform 0.7s var(--ease-out);
+    transition-delay: var(--delay, 0s);
+  }
+  .js .reveal[data-in="true"] {
+    opacity: 1;
+    transform: none;
+  }
+
+  .skeleton {
+    background: linear-gradient(100deg, var(--color-paper-2) 30%, var(--color-paper) 50%, var(--color-paper-2) 70%);
+    background-size: 200% 100%;
+    animation: shimmer 1.4s linear infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+    .trace {
+      stroke-dashoffset: 0;
+      animation: none;
+    }
+    .js .reveal {
+      opacity: 1;
+      transform: none;
+    }
+    .pulse-dot {
+      display: none;
+    }
+  }
+
+  /* Honour forced-colors (Windows high contrast). */
+  @media (forced-colors: active) {
+    .chip,
+    .btn,
+    .card,
+    .card-flat {
+      border: 1px solid ButtonText;
+    }
+  }
+
+  .sr-only-focusable:not(:focus):not(:focus-within) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
