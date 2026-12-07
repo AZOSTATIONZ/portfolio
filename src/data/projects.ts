@@ -191,7 +191,7 @@ export const allProjects: Project[] = [
     detailedDescription: [
       "A group design project for the BEng Electronic Engineering programme at NUST (Group 1, five students, with a supervisor). The brief: build a microcontroller-controlled automatic level-crossing gate and traffic-light system that works in automatic and manual modes.",
       "Three track sensors (A, B and a middle “passing” sensor) detect a train when its wheels short two rails, and the order in which they trigger gives the direction of travel. The Arduino Mega pulses a relay to run the gate motor forward until the closed limit switch trips, shows the state on a 128 × 64 OLED, and — once the train has left and a 5-second timer has run — pulses the reverse relay until the open limit switch trips.",
-      "The design drives a three-phase induction motor through contactors using direct-on-line forward and reverse starters, with relay interlocking, overload protection and a manual/automatic selector. A second sketch adds warning signals: two red LEDs and a buzzer.",
+      "The design drives a three-phase induction motor through contactors using direct-on-line forward and reverse starters, with relay interlocking, overload protection and a manual/automatic selector. Later sketches add warning signals (two red LEDs and a buzzer, then a crossing-bell pattern) and an animated OLED display.",
     ],
     problem:
       "Manual level crossings depend on operator attention. Fatigue, poor visibility and delayed reactions contribute to crossing accidents.",
@@ -301,7 +301,7 @@ export const allProjects: Project[] = [
     simulator: "railway-gate",
     repositoryUrl: "https://github.com/AZOSTATIONZ/railway-level-crossing-controller",
     repositoryNote:
-      "The repository holds the Arduino Mega sketches (the limit-switch version, a version with warning signals, and two earlier versions) and a README that documents them.",
+      "The repository holds eight Arduino sketches (the newest dated 25 Jun 2026) and a README that lists each version, what changed and its timings.",
     links: [
       {
         label: "Firmware sketches on GitHub",
@@ -321,10 +321,11 @@ export const allProjects: Project[] = [
     ],
     limitations: [
       "Scope excludes full-scale railway deployment and wireless communication with real train systems (per the report).",
+      "The report documents a 5-second reopen delay, which the simulator above uses. The newest sketch in the repository (v3_1, 25 Jun 2026) waits 10 seconds instead; the other published sketches use 5.",
     ],
     evidence: [
       "Group project report (Group 1): abstract, system design, hardware table, pseudocode, schematic and Wokwi figures",
-      "Arduino Mega sketches, with and without warning signals (published in the repository's firmware folder on 8 Dec 2026)",
+      "Eight Arduino sketches: with and without warning signals, with an animated OLED display, and earlier versions (published in the repository's firmware folder on 8 Dec 2026)",
       "Public repository (sketches and README)",
     ],
   },
