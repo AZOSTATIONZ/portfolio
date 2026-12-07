@@ -85,7 +85,7 @@ them.
 | Project | On the site? | Notes |
 |---|---|---|
 | **LoRaSense** — offline sensor monitoring and relay control over LoRa | Yes, featured | Public repo, 58 commits by you; hardware-verified link in your own `VERIFICATION.md`; described as a *prototype*. |
-| **Railway Level-Crossing Gate Controller** | Yes, featured, labelled *group project* | Source and report found locally; the repo itself has only a README. Test results not independently seen. |
+| **Railway Level-Crossing Gate Controller** | Yes, featured, labelled *group project* | Source and report found locally; the sketches were pushed to the repo's `firmware/` folder on 8 Dec 2026 (before that it had only a README). Test results not independently seen. |
 | **Railway Points & Axle-Counter Interlock (PIC16F877A)** | Yes, featured | Coursework source (mikroC); Timer0/Timer1 hardware counters. |
 | **PIC16F877A modular code toolkit** | Yes | Your toolkit document plus working lab folders. Described as coursework/lab study material. |
 | **AZO AI** — offline edge-intelligence platform | Yes, featured, *in development* | Local repo only (no public link); status taken from its own lab book. |

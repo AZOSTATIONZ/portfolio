@@ -300,7 +300,14 @@ export const allProjects: Project[] = [
     thumbnail: "/projects/railway-level-crossing-controller/wokwi-simulation.png",
     simulator: "railway-gate",
     repositoryUrl: "https://github.com/AZOSTATIONZ/railway-level-crossing-controller",
-    repositoryNote: "The repository currently holds the project description only.",
+    repositoryNote:
+      "The repository holds the Arduino Mega sketches (the limit-switch version, a version with warning signals, and two earlier versions) and a README that documents them.",
+    links: [
+      {
+        label: "Firmware sketches on GitHub",
+        url: "https://github.com/AZOSTATIONZ/railway-level-crossing-controller/tree/main/firmware",
+      },
+    ],
     status: "prototype",
     statusNote:
       "The group report describes a scaled prototype tested under simulated railway conditions, and the design was simulated in Wokwi.",
@@ -317,8 +324,8 @@ export const allProjects: Project[] = [
     ],
     evidence: [
       "Group project report (Group 1): abstract, system design, hardware table, pseudocode, schematic and Wokwi figures",
-      "Arduino Mega sketches, with and without warning signals",
-      "Public repository (project description)",
+      "Arduino Mega sketches, with and without warning signals (published in the repository's firmware folder on 8 Dec 2026)",
+      "Public repository (sketches and README)",
     ],
   },
 

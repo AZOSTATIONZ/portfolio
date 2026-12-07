@@ -33,7 +33,7 @@ evidence found · ❓ missing; needs your confirmation.
 - ❓ No dashboard screenshots exist ("will be added after first deployment"). The site uses a generated architecture diagram instead.
 
 ### 2. Railway Level-Crossing Gate Controller  *(featured, group project)*
-- ✅ Public repo `railway-level-crossing-controller` — **README only, no source** (2 commits).
+- ✅ Public repo `railway-level-crossing-controller` — was README only; on 8 Dec 2026 the four Arduino sketches below were pushed to its `firmware/` folder, with a README describing them.
 - ✅ Source found locally: three Arduino Mega sketches (`railway_level_crossing`, `…with_warning_1`, `RAILGOD_AHEAD/WORKING_NO_STOP`, `directionclear`).
 - ✅ Project report `Railway Level Crossing Project.docx`: *Microcontroller Automatic Railway Level Crossing Gate and Traffic Lights*, **Group 1, five authors**, supervised, BEng Electronic Engineering Design & Project.
 - ✅ **Hardware:** Arduino Mega 2560, three track short-circuit sensors (A, B, middle), 4-ch + 2× single-channel relay modules, contactors, three-phase induction motor (forward/reverse), open/closed limit switches, 128×64 SSD1306 OLED, red LEDs + buzzer (warning variant), manual/auto selector switch, overload protection.
